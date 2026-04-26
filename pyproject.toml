@@ -1,0 +1,52 @@
+[project]
+name = "guardrails-validator-peyeeye"
+version = "0.1.0"
+description = "Guardrails AI validator for peyeeye PII redaction & rehydration."
+authors = [
+    {name = "Tim", email = "info@airskip.app"}
+]
+license = {file = "LICENSE"}
+readme = "README.md"
+requires-python = ">= 3.8.1"
+dependencies = [
+    "guardrails-ai>=0.4.0",
+    "httpx>=0.24",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pyright",
+    "pytest",
+    "pytest-mock",
+    "respx",
+    "ruff",
+]
+
+[project.urls]
+Homepage = "https://peyeeye.ai"
+Repository = "https://github.com/peyeeye/guardrails-validator-peyeeye"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-rP"
+testpaths = [
+    "tests"
+]
+
+[tool.pyright]
+include = ["validator"]
+venvPath = "."
+venv = ".venv"
+# guardrails-ai's FailResult uses Pydantic alias names (errorMessage / fixValue
+# / errorSpans) but accepts both snake_case and aliased forms at runtime via
+# `validate_by_name=True`. Pyright can't see that, so silence the false report
+# rather than litter every call with `# pyright: ignore`.
+reportCallIssue = "none"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
